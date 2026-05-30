@@ -152,28 +152,6 @@ function StatCard({ label, value, color }: { label: string; value: number; color
   )
 }
 
-function TopChecksChart({ checks }: { checks: { name: string; count: number }[] }) {
-  const max = checks[0]?.count ?? 1
-  return (
-    <ul className="space-y-3" role="list" aria-label="Top checks by frequency">
-      {checks.map(({ name, count }) => (
-        <li key={name}>
-          <div className="mb-1 flex items-center justify-between text-xs">
-            <span className="font-mono text-slate-300">{name}</span>
-            <span className="text-slate-500">{count}</span>
-          </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-[#1a1d27]">
-            <div
-              className="h-full rounded-full bg-indigo-500 transition-all"
-              style={{ width: `${(count / max) * 100}%` }}
-              role="progressbar"
-              aria-valuenow={count}
-              aria-valuemax={max}
-              aria-label={name}
-            />
-          </div>
-        </li>
-      ))}
-    </ul>
-  )
+export default function AnalyticsPage() {
+  return <AnalyticsClient />
 }
